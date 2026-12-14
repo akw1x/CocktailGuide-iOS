@@ -76,8 +76,8 @@ struct Cocktail: Codable {
         case measure10 = "strMeasure10"
     }
     
-    // Combine non-empty ingredients and measures
-    var formattedIngredients: [String] {
+    // All non-empty ingredients with their measures
+    var ingredients: [Ingredient] {
         let rawPairs: [(String?, String?)] = [
             (ingredient1, measure1),
             (ingredient2, measure2),
@@ -91,19 +91,30 @@ struct Cocktail: Codable {
             (ingredient10, measure10)
         ]
         
-        var result: [String] = []
+        var result: [Ingredient] = []
         
         for (ingredient, measure) in rawPairs {
-            guard let cleanIngredient = ingredient?.trimmingCharacters(in: .whitespacesAndNewlines),
-                  !cleanIngredient.isEmpty else {
+            guard let name = ingredient?.trimmingCharacters(in: .whitespacesAndNewlines),
+                  !name.isEmpty else {
                 continue
             }
             
             let cleanMeasure = measure?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-            if cleanMeasure.isEmpty {
-                result.append("• \(cleanIngredient)")
+            result.append(Ingredient(name: name, measure: cleanMeasure))
+        }
+        
+        return result
+    }
+    
+    // Ingredients as text lines for the detail screen
+    var formattedIngredients: [String] {
+        var result: [String] = []
+        
+        for ingredient in ingredients {
+            if ingredient.measure.isEmpty {
+                result.append("• " + ingredient.name)
             } else {
-                result.append("• \(cleanIngredient) — \(cleanMeasure)")
+                result.append("• " + ingredient.name + " — " + ingredient.measure)
             }
         }
         
@@ -113,4 +124,10 @@ struct Cocktail: Codable {
     var isAlcoholic: Bool {
         return alcoholic?.lowercased() == "alcoholic"
     }
+}
+
+// One ingredient with its measure
+struct Ingredient {
+    let name: String
+    let measure: String
 }

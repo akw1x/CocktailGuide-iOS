@@ -25,7 +25,6 @@ class CocktailDetailViewController: UIViewController {
     // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
-        cocktailImageView.layer.cornerRadius = 16
         showCocktail()
         updateFavoriteButton()
     }
@@ -60,5 +59,13 @@ class CocktailDetailViewController: UIViewController {
         guard let cocktail = cocktail else { return }
         favoritesService.toggleFavorite(id: cocktail.id)
         updateFavoriteButton()
+    }
+    
+    // MARK: - Navigation
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "showCooking" {
+            guard let cookingVC = segue.destination as? CookingModeViewController else { return }
+            cookingVC.cocktail = cocktail
+        }
     }
 }
