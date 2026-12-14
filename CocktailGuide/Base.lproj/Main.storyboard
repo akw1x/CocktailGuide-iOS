@@ -98,7 +98,11 @@
                     </view>
                     <toolbarItems/>
                     <navigationItem key="navigationItem" title="Cocktails" id="yZ0-Dp-RTU">
-                        <barButtonItem key="rightBarButtonItem" title="Filter" id="KK5-Bk-ilP"/>
+                        <barButtonItem key="rightBarButtonItem" title="Filter" id="KK5-Bk-ilP">
+                            <connections>
+                                <segue destination="yEw-ce-KnA" kind="presentation" identifier="showFilter" id="adA-vf-W29"/>
+                            </connections>
+                        </barButtonItem>
                     </navigationItem>
                     <simulatedToolbarMetrics key="simulatedBottomBarMetrics"/>
                     <connections>
@@ -109,6 +113,89 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1064.885496183206" y="130.98591549295776"/>
+        </scene>
+        <!--Filters-->
+        <scene sceneID="5xV-6m-Vm1">
+            <objects>
+                <viewController id="L0q-WK-I8M" customClass="FilterViewController" customModule="CocktailGuide" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="xgC-VU-gpO">
+                        <rect key="frame" x="0.0" y="0.0" width="402" height="812"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Pfk-Dg-XWN">
+                                <rect key="frame" x="16" y="70" width="370" height="177"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Search by name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Qbp-gA-GDq">
+                                        <rect key="frame" x="0.0" y="0.0" width="370" height="18"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="e.g. Mojito" textAlignment="natural" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="oAd-03-Jdv">
+                                        <rect key="frame" x="0.0" y="30" width="370" height="34"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits"/>
+                                    </textField>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Drink type" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nvx-Y9-8sg">
+                                        <rect key="frame" x="0.0" y="76" width="370" height="18"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="Kef-3E-rIx">
+                                        <rect key="frame" x="0.0" y="106" width="370" height="32"/>
+                                        <segments>
+                                            <segment title="All"/>
+                                            <segment title="Alcoholic"/>
+                                            <segment title="Non-Alcoholic"/>
+                                        </segments>
+                                    </segmentedControl>
+                                    <stackView opaque="NO" contentMode="scaleToFill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="86T-G6-yQ6">
+                                        <rect key="frame" x="0.0" y="149" width="370" height="28"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Favorites only" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IyZ-qP-n8D">
+                                                <rect key="frame" x="0.0" y="0.0" width="297" height="28"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="vtQ-uN-3kx">
+                                                <rect key="frame" x="309" y="0.0" width="63" height="28"/>
+                                            </switch>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="rCr-rI-1hn"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Pfk-Dg-XWN" firstAttribute="leading" secondItem="rCr-rI-1hn" secondAttribute="leading" constant="16" id="4Gv-uI-9hG"/>
+                            <constraint firstItem="rCr-rI-1hn" firstAttribute="trailing" secondItem="Pfk-Dg-XWN" secondAttribute="trailing" constant="16" id="Nge-L5-ipg"/>
+                            <constraint firstItem="Pfk-Dg-XWN" firstAttribute="top" secondItem="rCr-rI-1hn" secondAttribute="top" id="ggF-yH-d8t"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Filters" largeTitleDisplayMode="never" id="sey-PH-hCK">
+                        <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="Esv-aj-ely">
+                            <connections>
+                                <action selector="cancelTapped:" destination="L0q-WK-I8M" id="tdj-SQ-TC1"/>
+                            </connections>
+                        </barButtonItem>
+                        <barButtonItem key="rightBarButtonItem" title="Apply" id="fYO-2W-YiL">
+                            <connections>
+                                <action selector="applyTapped:" destination="L0q-WK-I8M" id="DE1-Rg-xdn"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="drinkTypeSegmentedControl" destination="Kef-3E-rIx" id="m05-zN-hI5"/>
+                        <outlet property="favoritesSwitch" destination="vtQ-uN-3kx" id="TTB-gb-CAo"/>
+                        <outlet property="searchTextField" destination="oAd-03-Jdv" id="Rov-0I-P8M"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ul9-7G-gJx" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1982" y="886"/>
         </scene>
         <!--Cocktail Detail View Controller-->
         <scene sceneID="Rkt-3V-ra8">
@@ -381,6 +468,25 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="tFW-Wu-PnF" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="138.1679389312977" y="130.98591549295776"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="jcE-Px-qhu">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="yEw-ce-KnA" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationItem key="navigationItem" id="2pQ-rD-zwE"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="KD2-cL-o41">
+                        <rect key="frame" x="0.0" y="16" width="402" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="L0q-WK-I8M" kind="relationship" relationship="rootViewController" id="sOd-vz-R5E"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Rgh-hY-s8o" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1064" y="886"/>
         </scene>
     </scenes>
     <resources>
