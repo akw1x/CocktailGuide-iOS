@@ -47,10 +47,3 @@ Endpoints used:
 - **ViewControllers** — list, detail, cooking mode, filter screens and the custom `CocktailCell`
 
 UIKit + Storyboard, Auto Layout built in Storyboard only.
-
-## How to run
-
-1. Clone the repository
-2. Open `CocktailGuide.xcodeproj` in Xcode
-3. Wait for Swift Package Manager to fetch Kingfisher
-4. Choose an iPhone simulator and press **Run** (⌘R)
