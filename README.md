@@ -26,15 +26,15 @@ Endpoints used:
 
 | List | Loading | Error |
 |---|---|---|
-| ![List](Screenshots/list.png) | ![Loading](Screenshots/loading.png) | ![Error](Screenshots/error.png) |
+| ![List](screenshots/list.png) | ![Loading](screenshots/loading.png) | ![Error](screenshots/error.png) |
 
 | Detail | Cooking step | Cooking step with timer |
 |---|---|---|
-| ![Detail](Screenshots/detail.png) | ![Cooking](Screenshots/cooking.png) | ![Timer](Screenshots/timer.png) |
+| ![Detail](screenshots/detail.png) | ![Cooking](screenshots/cooking.png) | ![Timer](screenshots/timer.png) |
 
 | Filters | Empty result | iPhone SE |
 |---|---|---|
-| ![Filters](Screenshots/filters.png) | ![Empty](Screenshots/empty.png) | ![SE](Screenshots/se.png) |
+| ![Filters](screenshots/filters.png) | ![Empty](screenshots/empty.png) | ![SE](screenshots/se.png) |
 
 ## Swift Packages
 
