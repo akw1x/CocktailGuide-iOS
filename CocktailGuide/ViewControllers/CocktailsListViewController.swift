@@ -48,6 +48,17 @@ class CocktailsListViewController: UIViewController {
         label.numberOfLines = 0
         tableView.backgroundView = label
     }
+    
+    // MARK: - Navigation
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "showDetail" {
+            guard let detailVC = segue.destination as? CocktailDetailViewController,
+                  let cell = sender as? UITableViewCell,
+                  let indexPath = tableView.indexPath(for: cell) else { return }
+
+            detailVC.cocktail = cocktails[indexPath.row]
+        }
+    }
 }
 
 // MARK: - UITableViewDataSource

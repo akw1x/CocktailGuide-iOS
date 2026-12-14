@@ -27,7 +27,7 @@
                                             <rect key="frame" x="0.0" y="0.0" width="402" height="90"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="wineglass" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="3dJ-db-coa">
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="wineglass" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="3dJ-db-coa">
                                                     <rect key="frame" x="16" y="11.333333333333336" width="66" height="67.666666666666657"/>
                                                     <constraints>
                                                         <constraint firstAttribute="width" constant="66" id="RH2-ck-Arz"/>
@@ -71,6 +71,7 @@
                                             <outlet property="nameLabel" destination="7c7-XV-C0x" id="KSx-Pw-hIk"/>
                                             <outlet property="statusBadgeLabel" destination="L11-dl-R6E" id="mv0-fp-512"/>
                                             <outlet property="thumbnailImageView" destination="3dJ-db-coa" id="SrJ-Ju-XtA"/>
+                                            <segue destination="w1S-EK-SZb" kind="show" identifier="showDetail" id="1RZ-x8-R8y"/>
                                         </connections>
                                     </tableViewCell>
                                 </prototypes>
@@ -104,6 +105,114 @@
             </objects>
             <point key="canvasLocation" x="1064.885496183206" y="130.98591549295776"/>
         </scene>
+        <!--Cocktail Detail View Controller-->
+        <scene sceneID="Rkt-3V-ra8">
+            <objects>
+                <viewController id="w1S-EK-SZb" customClass="CocktailDetailViewController" customModule="CocktailGuide" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="GbJ-Zg-8uT">
+                        <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="XLH-eA-OjN">
+                                <rect key="frame" x="0.0" y="178" width="402" height="546"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="8sQ-NR-OlZ">
+                                        <rect key="frame" x="16" y="16" width="370" height="462.33333333333331"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="wineglass" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Ypk-gZ-lU2">
+                                                <rect key="frame" x="0.0" y="-0.6666666666666714" width="370" height="251.66666666666669"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="250" id="AM4-Yh-oV5"/>
+                                                </constraints>
+                                            </imageView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Cocktail name" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="HRF-5V-Rzz">
+                                                <rect key="frame" x="0.0" y="262" width="370" height="33.666666666666686"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Category • Glass" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="koa-Ff-GiC">
+                                                <rect key="frame" x="0.0" y="307.66666666666669" width="370" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ingredients" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="neM-Bl-ygx">
+                                                <rect key="frame" x="0.0" y="337.66666666666663" width="370" height="24"/>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ingredients list" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nxH-CN-Ikn">
+                                                <rect key="frame" x="0.0" y="373.66666666666663" width="370" height="20.333333333333314"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Instructions" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qwQ-eq-NvQ">
+                                                <rect key="frame" x="0.0" y="406" width="370" height="24"/>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Instructions text" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Jr9-hi-xYE">
+                                                <rect key="frame" x="0.0" y="442" width="370" height="20.333333333333314"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="8sQ-NR-OlZ" firstAttribute="top" secondItem="XLH-eA-OjN" secondAttribute="top" constant="16" id="7yu-6P-Y6Z"/>
+                                    <constraint firstItem="8sQ-NR-OlZ" firstAttribute="width" secondItem="XLH-eA-OjN" secondAttribute="width" constant="-32" id="Rns-oo-7gD"/>
+                                    <constraint firstAttribute="bottom" secondItem="8sQ-NR-OlZ" secondAttribute="bottom" constant="16" id="TUy-5l-jF7"/>
+                                    <constraint firstAttribute="trailing" secondItem="8sQ-NR-OlZ" secondAttribute="trailing" constant="16" id="gmQ-GS-hPJ"/>
+                                    <constraint firstItem="8sQ-NR-OlZ" firstAttribute="leading" secondItem="XLH-eA-OjN" secondAttribute="leading" constant="16" id="h4l-fy-Lg0"/>
+                                </constraints>
+                            </scrollView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="yST-x9-JkL">
+                                <rect key="frame" x="16" y="740" width="370" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="Eop-na-2nC"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Start Cooking"/>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Lg6-ep-ErT"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="XLH-eA-OjN" firstAttribute="leading" secondItem="Lg6-ep-ErT" secondAttribute="leading" id="5X6-hC-KUU"/>
+                            <constraint firstItem="yST-x9-JkL" firstAttribute="leading" secondItem="Lg6-ep-ErT" secondAttribute="leading" constant="16" id="HJE-Gh-eQE"/>
+                            <constraint firstItem="XLH-eA-OjN" firstAttribute="top" secondItem="Lg6-ep-ErT" secondAttribute="top" id="Oox-Kl-dzU"/>
+                            <constraint firstItem="yST-x9-JkL" firstAttribute="top" secondItem="XLH-eA-OjN" secondAttribute="bottom" constant="16" id="SlY-jb-RjG"/>
+                            <constraint firstItem="Lg6-ep-ErT" firstAttribute="bottom" secondItem="yST-x9-JkL" secondAttribute="bottom" constant="16" id="Y1I-l6-vHQ"/>
+                            <constraint firstItem="Lg6-ep-ErT" firstAttribute="trailing" secondItem="yST-x9-JkL" secondAttribute="trailing" constant="16" id="aWS-Pm-bk6"/>
+                            <constraint firstItem="Lg6-ep-ErT" firstAttribute="trailing" secondItem="XLH-eA-OjN" secondAttribute="trailing" id="tPa-hi-jfv"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" largeTitleDisplayMode="never" id="Ty2-37-itj">
+                        <barButtonItem key="rightBarButtonItem" image="heart" catalog="system" id="Ima-3s-Whs">
+                            <connections>
+                                <action selector="favoriteButtonTapped:" destination="w1S-EK-SZb" id="bZ2-HZ-vfe"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="cocktailImageView" destination="Ypk-gZ-lU2" id="Idr-4x-3D9"/>
+                        <outlet property="favoriteButton" destination="Ima-3s-Whs" id="ivn-zw-qPC"/>
+                        <outlet property="infoLabel" destination="koa-Ff-GiC" id="wfl-15-tin"/>
+                        <outlet property="ingredientsLabel" destination="nxH-CN-Ikn" id="d5k-B2-uax"/>
+                        <outlet property="instructionsLabel" destination="Jr9-hi-xYE" id="JcJ-hr-XLL"/>
+                        <outlet property="nameLabel" destination="HRF-5V-Rzz" id="pyY-C9-fOa"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Cnz-uc-zA1" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2106" y="130"/>
+        </scene>
         <!--Navigation Controller-->
         <scene sceneID="cA7-ke-Eec">
             <objects>
@@ -124,6 +233,7 @@
         </scene>
     </scenes>
     <resources>
+        <image name="heart" catalog="system" width="128" height="107"/>
         <image name="wineglass" catalog="system" width="95" height="128"/>
         <systemColor name="secondaryLabelColor">
             <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
