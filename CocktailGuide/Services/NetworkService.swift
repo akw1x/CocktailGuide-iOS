@@ -10,8 +10,7 @@ struct NetworkService {
         var urlString = baseURL + "?f=m"
 
         if !searchQuery.isEmpty {
-            let encodedQuery = searchQuery.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? searchQuery
-            urlString = baseURL + "?s=" + encodedQuery
+            urlString = baseURL + "?s=" + searchQuery
         }
 
         guard let url = URL(string: urlString) else {
