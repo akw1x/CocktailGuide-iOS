@@ -10,11 +10,6 @@ class CocktailCell: UITableViewCell {
     @IBOutlet private weak var statusBadgeLabel: UILabel!
 
     // MARK: - Lifecycle
-    override func awakeFromNib() {
-        super.awakeFromNib()
-        thumbnailImageView.layer.cornerRadius = 10
-    }
-
     override func prepareForReuse() {
         super.prepareForReuse()
         thumbnailImageView.kf.cancelDownloadTask()

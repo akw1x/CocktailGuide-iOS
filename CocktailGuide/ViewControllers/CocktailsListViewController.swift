@@ -9,10 +9,9 @@ class CocktailsListViewController: UIViewController {
     // MARK: - Properties
     private let networkService = NetworkService()
     private let favoritesService = FavoritesService()
-    private var allCocktails: [Cocktail] = []   // loaded from API
-    private var cocktails: [Cocktail] = []      // shown in the table after filters
+    private var allCocktails: [Cocktail] = []   
+    private var cocktails: [Cocktail] = []
 
-    // Current filters
     private var searchText = ""
     private var drinkType: DrinkTypeFilter = .all
     private var favoritesOnly = false
@@ -27,7 +26,6 @@ class CocktailsListViewController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        // Favorites may have changed on the detail screen
         if !allCocktails.isEmpty {
             applyFilters()
         }
@@ -149,11 +147,9 @@ extension CocktailsListViewController: CocktailFilterDelegate {
         let newText = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
 
         if newText != self.searchText {
-            // New search text: load from API again
             self.searchText = newText
             loadCocktails()
         } else {
-            // Same text: only filter the loaded list
             applyFilters()
         }
     }
