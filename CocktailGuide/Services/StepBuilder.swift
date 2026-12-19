@@ -48,8 +48,7 @@ struct StepBuilder {
     }
 
     private func ingredientImageURL(for name: String) -> String {
-        let encodedName = name.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? name
-        return "https://www.thecocktaildb.com/images/ingredients/" + encodedName + "-Medium.png"
+        return "https://www.thecocktaildb.com/images/ingredients/" + name + "-Medium.png"
     }
     
     private func findTimerSeconds(in text: String) -> Int? {
