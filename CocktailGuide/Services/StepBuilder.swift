@@ -15,7 +15,6 @@ struct StepBuilder {
     func buildSteps(for cocktail: Cocktail) -> [CookingStep] {
         var steps: [CookingStep] = []
 
-        // 1. One step for every ingredient (with ingredient photo)
         for ingredient in cocktail.ingredients {
             var text = "Prepare " + ingredient.name + "."
             if !ingredient.measure.isEmpty {
@@ -25,7 +24,6 @@ struct StepBuilder {
             steps.append(CookingStep(instruction: text, timerSeconds: nil, imageURL: imageURL))
         }
 
-        // 2. One step for every sentence of the recipe (with cocktail photo)
         let instructions = cocktail.instructions ?? ""
         let sentences = instructions.components(separatedBy: ". ")
 
@@ -49,18 +47,15 @@ struct StepBuilder {
         return steps
     }
 
-    // Ingredient photo from TheCocktailDB
     private func ingredientImageURL(for name: String) -> String {
         let encodedName = name.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? name
         return "https://www.thecocktaildb.com/images/ingredients/" + encodedName + "-Medium.png"
     }
     
-    // Returns timer length in seconds, or nil if the step needs no timer
     private func findTimerSeconds(in text: String) -> Int? {
         let lowercasedText = text.lowercased()
         let words = lowercasedText.components(separatedBy: " ")
         
-        // Exact time from the recipe: "15 seconds" or "2 minutes"
         if words.count > 1 {
             for index in 1..<words.count {
                 if let number = Int(words[index - 1]) {
@@ -74,7 +69,6 @@ struct StepBuilder {
             }
         }
         
-        // No exact time: use a typical time for the action
         for word in timerWords {
             if lowercasedText.contains(word) {
                 return defaultSeconds(for: word)
@@ -84,7 +78,6 @@ struct StepBuilder {
         return nil
     }
     
-    // Typical bartender time for each action
     private func defaultSeconds(for word: String) -> Int {
         switch word {
         case "muddle":
@@ -94,7 +87,7 @@ struct StepBuilder {
         case "stir", "blend":
             return 20
         default:
-            return 60   // chill, wait
+            return 60
         }
     }
 }

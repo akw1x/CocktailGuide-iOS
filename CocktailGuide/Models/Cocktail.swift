@@ -7,12 +7,10 @@
 
 import Foundation
 
-// Root API response from TheCocktailDB
 struct CocktailResponse: Codable {
     let drinks: [Cocktail]?
 }
 
-// Single cocktail model
 struct Cocktail: Codable {
     let id: String
     let name: String
@@ -76,7 +74,6 @@ struct Cocktail: Codable {
         case measure10 = "strMeasure10"
     }
     
-    // All non-empty ingredients with their measures
     var ingredients: [Ingredient] {
         let rawPairs: [(String?, String?)] = [
             (ingredient1, measure1),
@@ -106,7 +103,6 @@ struct Cocktail: Codable {
         return result
     }
     
-    // Ingredients as text lines for the detail screen
     var formattedIngredients: [String] {
         var result: [String] = []
         
@@ -126,7 +122,6 @@ struct Cocktail: Codable {
     }
 }
 
-// One ingredient with its measure
 struct Ingredient {
     let name: String
     let measure: String
