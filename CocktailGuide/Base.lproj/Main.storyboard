@@ -64,6 +64,7 @@
                                                 </stackView>
                                             </subviews>
                                             <constraints>
+                                                <constraint firstItem="jWL-Gw-qnV" firstAttribute="centerY" secondItem="N9O-q8-RUR" secondAttribute="centerY" id="Djk-Ic-3FC"/>
                                                 <constraint firstItem="jWL-Gw-qnV" firstAttribute="centerY" secondItem="N9O-q8-RUR" secondAttribute="centerY" id="WLj-Wz-xTI"/>
                                                 <constraint firstItem="3dJ-db-coa" firstAttribute="leading" secondItem="N9O-q8-RUR" secondAttribute="leading" constant="16" id="mey-34-t04"/>
                                                 <constraint firstItem="jWL-Gw-qnV" firstAttribute="leading" secondItem="3dJ-db-coa" secondAttribute="trailing" constant="12" id="o0g-pQ-rYD"/>
